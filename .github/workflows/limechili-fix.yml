@@ -29,7 +29,6 @@ jobs:
           idx = pathlib.Path('index.html'); s = idx.read_text()
           s = s.replace('loading="lazy"', 'loading="eager" fetchpriority="high"', 1)
           idx.write_text(s)
-          PY
 
           for f in pathlib.Path('.').glob('*.html'):
               s=f.read_text(errors='ignore')
@@ -39,7 +38,8 @@ jobs:
           app=pathlib.Path('app.js')
           if app.exists():
               a=app.read_text(); a=a.replace('it.hook','""'); app.write_text(a)
-          rm -f .github/workflows/limechili-fix.yml
+                PY
+                rm -f .github/workflows/limechili-fix.yml
           git config user.name "yumrare"
           git config user.email "yumrare@users.noreply.github.com"
           git add -A
