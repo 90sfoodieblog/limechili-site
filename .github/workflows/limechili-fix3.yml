@@ -14,8 +14,8 @@ jobs:
           import pathlib, re
           css=pathlib.Path('styles.css'); t=css.read_text()
           add="
-        @media(min-width:821px){nav.yr-nav a{padding:8px 4px!important;font-size:.68rem!important}.yr-logo{font-size:.95rem!important}.yr-bar{gap:6px!important}}
-        "
+          @media(min-width:821px){nav.yr-nav a{padding:8px 4px!important;font-size:.68rem!important}.yr-logo{font-size:.95rem!important}.yr-bar{gap:6px!important}}
+          "
           if 'fix3' not in t: css.write_text(t+"/*fix3*/"+add)
           for f in pathlib.Path('.').glob('*.html'):
               s=f.read_text(errors='ignore'); o=s
