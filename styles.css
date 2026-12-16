@@ -352,3 +352,5 @@ footer.yr-foot .yr-payrow{margin:14px 0 0}
 @media(min-width:821px){nav.yr-nav a{padding:9px 5px;font-size:.78rem}.yr-logo{font-size:1.05rem}}
 /*fix3*/
 @media(min-width:821px){nav.yr-nav a{padding:8px 4px!important;font-size:.68rem!important}.yr-logo{font-size:.95rem!important}.yr-bar{gap:6px!important}}
+/*fix5*/
+.yr-ribbon{font-size:.58rem!important;letter-spacing:.02em!important;padding:4px 34px!important}
