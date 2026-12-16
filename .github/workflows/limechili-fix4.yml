@@ -1,0 +1,31 @@
+name: limechili-fix4
+on:
+  push:
+    paths: ['.github/workflows/limechili-fix4.yml']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - << 'PY'
+          import pathlib, re
+          pairs=[('Gummies &amp; Worms','Gummies'),('Ropes, Belts &amp; Straws','Ropes &amp; Belts'),('Chews, Taffy &amp; Fruit Candies','Chews &amp; Taffy'),('Cinnamon &amp; Traditional Fire Candies','Cinnamon Fire'),('Chili, Tamarind &amp; Chamoy Candies','Chili &amp; Chamoy'),('Spicy Gummies &amp; Fruit Chews','Spicy Gummies'),('Extreme Heat &amp; Novelty Candies','Extreme Heat'),('Contact Us','Contact')]
+          for f in pathlib.Path('.').glob('*.html'):
+              s=f.read_text(errors='ignore'); o=s
+              m=re.search(r'<nav class="yr-nav".*?</nav>',s,re.S)
+              if m:
+                  nav=m.group(0)
+                  for a,b in pairs: nav=nav.replace('>'+a+'<','>'+b+'<')
+                  s=s.replace(m.group(0),nav)
+              s=re.sub(r'styles\.css\?v=[^"\']+','styles.css?v=20261216h',s)
+              if s!=o: f.write_text(s)
+          PY
+          rm -f .github/workflows/limechili-fix4.yml
+          git config user.name "90sfoodieblog"
+          git config user.email "90sfoodieblog@users.noreply.github.com"
+          git add -A
+          git commit -m "limechili nav labels" || echo nothing
+          git push
